@@ -1,0 +1,154 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap");
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+	--bg-main: #f5f7fb;
+	--bg-soft: #ffffff;
+	--bg-tint: #eef2ff;
+	--bg-header: rgba(255, 255, 255, 0.86);
+	--text-main: #111827;
+	--text-soft: #4b5563;
+	--text-muted: #8b95a7;
+	--stroke: #e5e7eb;
+	--brand: #1f4dff;
+	--brand-2: #0ea5e9;
+	--ui-radius: 16px;
+	--success: #16a34a;
+	--danger: #dc2626;
+	--shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.08);
+	--scrollbar-a: #c7d2fe;
+	--scrollbar-b: #93c5fd;
+}
+
+.dark {
+	--bg-main: #070f1f;
+	--bg-soft: #101a30;
+	--bg-tint: #111f3e;
+	--bg-header: rgba(16, 26, 48, 0.8);
+	--text-main: #e5ecff;
+	--text-soft: #9eb0d6;
+	--text-muted: #6c7ca0;
+	--stroke: #1f2d4f;
+	--shadow-lg: 0 25px 50px rgba(2, 6, 23, 0.45);
+	--scrollbar-a: #1d4ed8;
+	--scrollbar-b: #0891b2;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+	min-height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: "Plus Jakarta Sans", sans-serif;
+	color: var(--text-main);
+	background:
+		radial-gradient(circle at 8% 8%, rgba(31, 77, 255, 0.08) 0, transparent 30%),
+		radial-gradient(circle at 92% 14%, rgba(14, 165, 233, 0.12) 0, transparent 34%),
+		linear-gradient(180deg, #f8faff 0%, var(--bg-main) 60%);
+}
+
+.dark body {
+	background:
+		radial-gradient(circle at 15% 8%, rgba(29, 78, 216, 0.28) 0, transparent 28%),
+		radial-gradient(circle at 90% 12%, rgba(8, 145, 178, 0.22) 0, transparent 30%),
+		linear-gradient(180deg, #060b18 0%, var(--bg-main) 60%);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: "Outfit", sans-serif;
+	letter-spacing: -0.02em;
+}
+
+::selection {
+	background: rgba(31, 77, 255, 0.18);
+}
+
+:focus-visible {
+	outline: 3px solid color-mix(in srgb, var(--brand) 65%, white);
+	outline-offset: 2px;
+	border-radius: 10px;
+}
+
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+	background: linear-gradient(180deg, var(--scrollbar-a), var(--scrollbar-b));
+	border-radius: 999px;
+}
+
+.glass-panel {
+	background: var(--bg-header);
+	backdrop-filter: blur(8px);
+	border: 1px solid color-mix(in srgb, var(--stroke) 80%, transparent);
+}
+
+.soft-panel {
+	background: var(--bg-soft);
+	border: 1px solid var(--stroke);
+	box-shadow: var(--shadow-lg);
+}
+
+.accent-gradient {
+	background: linear-gradient(120deg, var(--brand), var(--brand-2));
+}
+
+.accent-text {
+	color: var(--brand);
+}
+
+.theme-rounded {
+	border-radius: var(--ui-radius);
+}
+
+.fade-up {
+	animation: fadeUp 0.45s ease-out;
+}
+
+.stagger {
+	opacity: 0;
+	animation: fadeUp 0.5s ease-out forwards;
+}
+
+.stagger-1 {
+	animation-delay: 0.05s;
+}
+
+.stagger-2 {
+	animation-delay: 0.1s;
+}
+
+.stagger-3 {
+	animation-delay: 0.15s;
+}
+
+.stagger-4 {
+	animation-delay: 0.2s;
+}
+
+@keyframes fadeUp {
+	from {
+		transform: translateY(10px);
+		opacity: 0;
+	}
+
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
